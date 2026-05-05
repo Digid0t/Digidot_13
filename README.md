@@ -1,5 +1,3 @@
-# Digidot_13
-Dein Alter Beamer will nicht mehr.keine teiber und nix, dann muss eine Lösung her.
 # Acer C110 (QWV1101) Pico-Beamer als Live-Display unter Windows / Linux / macOS
 
 Macht aus dem alten **Acer C110 USB-Pico-DLP-Beamer** wieder ein

@@ -1,0 +1,22 @@
+# udev-Regel fuer Acer C110 / Actions Micro AM7XXX Pico-Beamer.
+# Installation:
+#   sudo cp 99-am7xxx.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload
+#   sudo udevadm trigger
+#
+# Zweck:
+#   1) non-root r/w-Zugriff auf das USB-Geraet (Gruppe plugdev)
+#   2) automatischer Mode-Switch von 1de1:1101 (Mass-Storage)
+#      auf 1de1:c101 (Display) beim Einstecken
+#
+# Falls du nicht in der Gruppe "plugdev" bist:
+#   sudo usermod -aG plugdev "$USER"   (danach neu einloggen)
+
+# Display-Modus: nur Permissions setzen
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1de1", ATTRS{idProduct}=="c101", \
+    MODE="0660", GROUP="plugdev", TAG+="uaccess"
+
+# Mass-Storage-Modus: Permissions + automatischer Mode-Switch
+SUBSYSTEM=="usb", ATTRS{idVendor}=="1de1", ATTRS{idProduct}=="1101", \
+    MODE="0660", GROUP="plugdev", TAG+="uaccess", \
+    RUN+="/usr/sbin/usb_modeswitch -v 1de1 -p 1101 -u 1"
